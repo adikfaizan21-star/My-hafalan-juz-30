@@ -150,4 +150,1051 @@
             line-height: 1.5;
         }
 
-        .mode
+        .mode-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .mode-card {
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            background: white;
+        }
+
+        .mode-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mode-card.selected {
+            border-color: var(--primary);
+            background-color: #f0fdfa;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+        }
+
+        .mode-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .mode-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .mode-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Game Screen */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+
+        /* Audio Player Box */
+        .audio-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .play-btn {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 26px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+            transition: transform 0.2s, background 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.06);
+            background: var(--primary-dark);
+        }
+
+        .play-btn.playing {
+            animation: pulse 1.5s infinite;
+            background: var(--accent);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.5); }
+            70% { box-shadow: 0 0 0 16px rgba(217, 119, 6, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+        }
+
+        .audio-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .toggle-text-btn {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-text-btn:hover {
+            background: white;
+            color: var(--text-main);
+        }
+
+        .arabic-clue {
+            font-family: 'Amiri', serif;
+            font-size: 1.85rem;
+            line-height: 2.1;
+            direction: rtl;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+            color: var(--text-main);
+            display: none;
+        }
+
+        .arabic-clue.visible {
+            display: block;
+        }
+
+        /* Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 2px solid var(--border);
+            padding: 16px 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.arabic-option {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.9;
+        }
+
+        .option-btn.latin-option {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #7f1d1d;
+        }
+
+        /* Feedback Bar */
+        .feedback-box {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .feedback-box.correct {
+            display: flex;
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .feedback-box.wrong {
+            display: flex;
+            background: var(--danger-bg);
+            color: #7f1d1d;
+        }
+
+        .next-btn {
+            background: var(--text-main);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Result Screen */
+        .result-card {
+            text-align: center;
+        }
+
+        .trophy {
+            font-size: 64px;
+            margin-bottom: 12px;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            border: 4px solid var(--primary);
+        }
+
+        .score-circle span {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-circle small {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .res-stat {
+            background: #f8fafc;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .res-stat strong {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .res-stat span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+            .screen {
+                padding: 20px;
+            }
+            .mode-grid {
+                grid-template-columns: 1fr;
+            }
+            .arabic-clue {
+                font-size: 1.5rem;
+            }
+            .option-btn.arabic-option {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">📖</div>
+            <div>
+                <h1>Tahfidz Quest</h1>
+                <p>Uji Hafalan Juz 30 (Juz Amma)</p>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item" title="Skor Saat Ini">🏆 <span id="header-score">0</span></div>
+            <div class="stat-item" title="Sisa Nyawa">❤️ <span id="header-lives">3</span></div>
+        </div>
+    </header>
+
+    <!-- Screen 1: Menu Utama -->
+    <div id="start-screen" class="screen active">
+        <div class="hero-text">
+            <h2>Pilih Mode Muroja'ah</h2>
+            <p>Dengarkan lantunan ayat suci Al-Qur'an dan uji ketajaman hafalan Juz 30 kamu.</p>
+        </div>
+
+        <div class="mode-grid">
+            <div class="mode-card selected" data-mode="sambung" onclick="selectMode('sambung', this)">
+                <span class="mode-icon">🔗</span>
+                <h3>Sambung Ayat</h3>
+                <p>Dengarkan satu ayat, lalu pilih lanjutan ayat berikutnya yang tepat.</p>
+            </div>
+            <div class="mode-card" data-mode="tebak_surah" onclick="selectMode('tebak_surah', this)">
+                <span class="mode-icon">🕌</span>
+                <h3>Tebak Nama Surah</h3>
+                <p>Dengarkan potongan ayat dan tebak dari surah apa ayat tersebut berasal.</p>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="startGame()">
+            <span>Mulai Permainan</span>
+            <span>→</span>
+        </button>
+    </div>
+
+    <!-- Screen 2: Arena Permainan -->
+    <div id="game-screen" class="screen">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-meta">
+            <span id="question-counter">Soal 1 dari 10</span>
+            <span class="badge" id="mode-badge">Mode: Sambung Ayat</span>
+        </div>
+
+        <div class="audio-box">
+            <button class="play-btn" id="play-audio-btn" onclick="toggleAudio()" title="Putar / Jeda Audio">
+                ▶
+            </button>
+            <div class="audio-hint" id="audio-status">Klik tombol untuk mendengarkan ayat</div>
+            
+            <button class="toggle-text-btn" id="toggle-clue-btn" onclick="toggleClueText()">
+                👁️ Tampilkan Teks Ayat Soal
+            </button>
+            
+            <div class="arabic-clue" id="arabic-clue-text"></div>
+        </div>
+
+        <div class="options-grid" id="options-container">
+            <!-- Pilihan jawaban di-generate via JS -->
+        </div>
+
+        <div class="feedback-box" id="feedback-box">
+            <div>
+                <strong id="feedback-title">Benar!</strong>
+                <div id="feedback-detail" style="font-size: 0.85rem; margin-top: 2px;"></div>
+            </div>
+            <button class="next-btn" onclick="nextQuestion()">Lanjut →</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Hasil Akhir -->
+    <div id="result-screen" class="screen">
+        <div class="result-card">
+            <div class="trophy" id="result-trophy">🌟</div>
+            <h2 id="result-title">MasyaAllah, Luar Biasa!</h2>
+            <p style="color: var(--text-muted);" id="result-subtitle">Hafalan Juz 30 kamu sangat kuat.</p>
+
+            <div class="score-circle">
+                <span id="final-score">100</span>
+                <small>POIN</small>
+            </div>
+
+            <div class="result-stats">
+                <div class="res-stat">
+                    <strong style="color: var(--success);" id="stat-correct">0</strong>
+                    <span>Benar</span>
+                </div>
+                <div class="res-stat">
+                    <strong style="color: var(--danger);" id="stat-wrong">0</strong>
+                    <span>Salah</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="resetToMenu()">
+                <span>↻ Main Lagi</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * Database Ayat Juz 30
+     * Menggunakan nomor ayat global Al-Qur'an untuk memanggil audio CDN Islamic Network (Mishary Rashid Alafasy)
+     */
+    const JUZ_30_BANK = [
+        {
+            surah: "An-Naba' (78)",
+            ayatNum: 1,
+            globalId: 5673,
+            text: "عَمَّ يَتَسَاءَلُونَ",
+            nextGlobalId: 5674,
+            nextText: "عَنِ النَّبَإِ الْعَظِيمِ"
+        },
+        {
+            surah: "An-Naba' (78)",
+            ayatNum: 2,
+            globalId: 5674,
+            text: "عَنِ النَّبَإِ الْعَظِيمِ",
+            nextGlobalId: 5675,
+            nextText: "الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ"
+        },
+        {
+            surah: "An-Nazi'at (79)",
+            ayatNum: 1,
+            globalId: 5713,
+            text: "وَالنَّازِعَاتِ غَرْقًا",
+            nextGlobalId: 5714,
+            nextText: "وَالنَّاشِطَاتِ نَشْطًا"
+        },
+        {
+            surah: "'Abasa (80)",
+            ayatNum: 1,
+            globalId: 5759,
+            text: "عَبَسَ وَتَوَلَّىٰ",
+            nextGlobalId: 5760,
+            nextText: "أَن جَاءَهُ الْأَعْمَىٰ"
+        },
+        {
+            surah: "At-Takwir (81)",
+            ayatNum: 1,
+            globalId: 5801,
+            text: "إِذَا الشَّمْسُ كُوِّرَتْ",
+            nextGlobalId: 5802,
+            nextText: "وَإِذَا النُّجُومُ انكَدَرَتْ"
+        },
+        {
+            surah: "Al-Infitar (82)",
+            ayatNum: 1,
+            globalId: 5830,
+            text: "إِذَا السَّمَاءُ انفَطَرَتْ",
+            nextGlobalId: 5831,
+            nextText: "وَإِذَا الْكَوَاكِبُ انتَثَرَتْ"
+        },
+        {
+            surah: "Al-Mutaffifin (83)",
+            ayatNum: 1,
+            globalId: 5849,
+            text: "وَيْلٌ لِّلْمُطَفِّفِينَ",
+            nextGlobalId: 5850,
+            nextText: "الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ"
+        },
+        {
+            surah: "Al-Insyiqaq (84)",
+            ayatNum: 1,
+            globalId: 5885,
+            text: "إِذَا السَّمَاءُ انشَقَّتْ",
+            nextGlobalId: 5886,
+            nextText: "وَأَذِنَتْ لِرَبِّهَا وَحُقَّتْ"
+        },
+        {
+            surah: "Al-Buruj (85)",
+            ayatNum: 1,
+            globalId: 5910,
+            text: "وَالسَّمَاءِ ذَاتِ الْبُرُوجِ",
+            nextGlobalId: 5911,
+            nextText: "وَالْيَوْمِ الْمَوْعُودِ"
+        },
+        {
+            surah: "At-Tariq (86)",
+            ayatNum: 1,
+            globalId: 5932,
+            text: "وَالسَّمَاءِ وَالطَّارِقِ",
+            nextGlobalId: 5933,
+            nextText: "وَمَا أَدْرَاكَ مَا الطَّارِقُ"
+        },
+        {
+            surah: "Al-A'la (87)",
+            ayatNum: 1,
+            globalId: 5949,
+            text: "سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى",
+            nextGlobalId: 5950,
+            nextText: "الَّذِي خَلَقَ فَسَوَّىٰ"
+        },
+        {
+            surah: "Al-Ghasyiyah (88)",
+            ayatNum: 1,
+            globalId: 5968,
+            text: "هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ",
+            nextGlobalId: 5969,
+            nextText: "وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ"
+        },
+        {
+            surah: "Al-Fajr (89)",
+            ayatNum: 1,
+            globalId: 5994,
+            text: "وَالْفَجْرِ",
+            nextGlobalId: 5995,
+            nextText: "وَلَيَالٍ عَشْرٍ"
+        },
+        {
+            surah: "Al-Balad (90)",
+            ayatNum: 1,
+            globalId: 6024,
+            text: "لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ",
+            nextGlobalId: 6025,
+            nextText: "وَأَنتَ حِلٌّ بِهَٰذَا الْبَلَدِ"
+        },
+        {
+            surah: "Asy-Syams (91)",
+            ayatNum: 1,
+            globalId: 6044,
+            text: "وَالشَّمْسِ وَضُحَاهَا",
+            nextGlobalId: 6045,
+            nextText: "وَالْقَمَرِ إِذَا تَلَاهَا"
+        },
+        {
+            surah: "Al-Lail (92)",
+            ayatNum: 1,
+            globalId: 6059,
+            text: "وَاللَّيْلِ إِذَا يَغْشَىٰ",
+            nextGlobalId: 6060,
+            nextText: "وَالنَّهَارِ إِذَا تَجَلَّىٰ"
+        },
+        {
+            surah: "Ad-Duha (93)",
+            ayatNum: 1,
+            globalId: 6080,
+            text: "وَالضُّحَىٰ",
+            nextGlobalId: 6081,
+            nextText: "وَاللَّيْلِ إِذَا سَجَىٰ"
+        },
+        {
+            surah: "Al-Insyirah (94)",
+            ayatNum: 1,
+            globalId: 6091,
+            text: "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+            nextGlobalId: 6092,
+            nextText: "وَوَضَعْنَا عَنكَ وِزْرَكَ"
+        },
+        {
+            surah: "At-Tin (95)",
+            ayatNum: 1,
+            globalId: 6099,
+            text: "وَالتِّينِ وَالزَّيْتُونِ",
+            nextGlobalId: 6100,
+            nextText: "وَطُورِ سِينِينَ"
+        },
+        {
+            surah: "Al-'Alaq (96)",
+            ayatNum: 1,
+            globalId: 6107,
+            text: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",
+            nextGlobalId: 6108,
+            nextText: "خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ"
+        },
+        {
+            surah: "Al-Qadr (97)",
+            ayatNum: 1,
+            globalId: 6126,
+            text: "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
+            nextGlobalId: 6127,
+            nextText: "وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ"
+        },
+        {
+            surah: "Al-Zalzalah (99)",
+            ayatNum: 1,
+            globalId: 6139,
+            text: "إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا",
+            nextGlobalId: 6140,
+            nextText: "وَأَخْرَجَتِ الْأَرْضُ أَثْقَالَهَا"
+        },
+        {
+            surah: "Al-'Adiyat (100)",
+            ayatNum: 1,
+            globalId: 6147,
+            text: "وَالْعَادِيَاتِ ضَبْحًا",
+            nextGlobalId: 6148,
+            nextText: "فَالْمُورِيَاتِ قَدْحًا"
+        },
+        {
+            surah: "Al-Qari'ah (101)",
+            ayatNum: 1,
+            globalId: 6158,
+            text: "الْقَارِعَةُ",
+            nextGlobalId: 6159,
+            nextText: "مَا الْقَارِعَةُ"
+        },
+        {
+            surah: "At-Takasur (102)",
+            ayatNum: 1,
+            globalId: 6169,
+            text: "أَلْهَاكُمُ التَّكَاثُرُ",
+            nextGlobalId: 6170,
+            nextText: "حَتَّىٰ زُرْتُمُ الْمَقَابِرَ"
+        },
+        {
+            surah: "Al-'Asr (103)",
+            ayatNum: 1,
+            globalId: 6177,
+            text: "وَالْعَصْرِ",
+            nextGlobalId: 6178,
+            nextText: "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ"
+        },
+        {
+            surah: "Al-Humazah (104)",
+            ayatNum: 1,
+            globalId: 6180,
+            text: "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ",
+            nextGlobalId: 6181,
+            nextText: "الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ"
+        },
+        {
+            surah: "Al-Fil (105)",
+            ayatNum: 1,
+            globalId: 6189,
+            text: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
+            nextGlobalId: 6190,
+            nextText: "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ"
+        },
+        {
+            surah: "Quraisy (106)",
+            ayatNum: 1,
+            globalId: 6194,
+            text: "لِإِيلَافِ قُرَيْشٍ",
+            nextGlobalId: 6195,
+            nextText: "إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ"
+        },
+        {
+            surah: "Al-Ma'un (107)",
+            ayatNum: 1,
+            globalId: 6198,
+            text: "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
+            nextGlobalId: 6199,
+            nextText: "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ"
+        },
+        {
+            surah: "Al-Kausar (108)",
+            ayatNum: 1,
+            globalId: 6205,
+            text: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+            nextGlobalId: 6206,
+            nextText: "فَصَلِّ لِرَبِّكَ وَانْحَرْ"
+        },
+        {
+            surah: "Al-Kafirun (109)",
+            ayatNum: 1,
+            globalId: 6208,
+            text: "قُلْ يَا أَيُّهَا الْكَافِرُونَ",
+            nextGlobalId: 6209,
+            nextText: "لَا أَعْبُدُ مَا تَعْبُدُونَ"
+        },
+        {
+            surah: "An-Nasr (110)",
+            ayatNum: 1,
+            globalId: 6214,
+            text: "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+            nextGlobalId: 6215,
+            nextText: "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا"
+        },
+        {
+            surah: "Al-Lahab (111)",
+            ayatNum: 1,
+            globalId: 6217,
+            text: "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+            nextGlobalId: 6218,
+            nextText: "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ"
+        },
+        {
+            surah: "Al-Ikhlas (112)",
+            ayatNum: 1,
+            globalId: 6222,
+            text: "قُلْ هُوَ اللَّهُ أَحَدٌ",
+            nextGlobalId: 6223,
+            nextText: "اللَّهُ الصَّمَدُ"
+        },
+        {
+            surah: "Al-Falaq (113)",
+            ayatNum: 1,
+            globalId: 6226,
+            text: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+            nextGlobalId: 6227,
+            nextText: "مِن شَرِّ مَا خَلَقَ"
+        },
+        {
+            surah: "An-Nas (114)",
+            ayatNum: 1,
+            globalId: 6231,
+            text: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+            nextGlobalId: 6232,
+            nextText: "مَلِكِ النَّاسِ"
+        }
+    ];
+
+    // State Permainan
+    let selectedMode = 'sambung';
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let lives = 3;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answered = false;
+    const TOTAL_QUESTIONS = 10;
+
+    // Audio Object
+    let currentAudio = new Audio();
+    let isPlaying = false;
+
+    // Event Listener Audio
+    currentAudio.addEventListener('play', () => {
+        isPlaying = true;
+        const btn = document.getElementById('play-audio-btn');
+        btn.innerHTML = '⏸';
+        btn.classList.add('playing');
+        document.getElementById('audio-status').innerText = 'Sedang memutar murottal...';
+    });
+
+    currentAudio.addEventListener('pause', () => {
+        isPlaying = false;
+        const btn = document.getElementById('play-audio-btn');
+        btn.innerHTML = '▶';
+        btn.classList.remove('playing');
+        document.getElementById('audio-status').innerText = 'Audio dijeda. Klik untuk memutar ulang';
+    });
+
+    currentAudio.addEventListener('ended', () => {
+        isPlaying = false;
+        const btn = document.getElementById('play-audio-btn');
+        btn.innerHTML = '↻';
+        btn.classList.remove('playing');
+        document.getElementById('audio-status').innerText = 'Selesai diputar. Klik untuk mengulang';
+    });
+
+    currentAudio.addEventListener('error', () => {
+        document.getElementById('audio-status').innerText = 'Gagal memuat audio (cek koneksi internet). Teks ayat ditampilkan otomatis.';
+        document.getElementById('arabic-clue-text').classList.add('visible');
+    });
+
+    function selectMode(mode, element) {
+        selectedMode = mode;
+        document.querySelectorAll('.mode-card').forEach(card => card.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function startGame() {
+        // Reset state
+        score = 0;
+        lives = 3;
+        currentIndex = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        updateHeaderStats();
+
+        // Ambil 10 soal acak
+        questions = shuffleArray(JUZ_30_BANK).slice(0, TOTAL_QUESTIONS);
+
+        // Update badge mode
+        document.getElementById('mode-badge').innerText = 
+            selectedMode === 'sambung' ? 'Mode: Sambung Ayat' : 'Mode: Tebak Surah';
+
+        switchScreen('game-screen');
+        loadQuestion();
+    }
+
+    function updateHeaderStats() {
+        document.getElementById('header-score').innerText = score;
+        document.getElementById('header-lives').innerText = lives;
+    }
+
+    function getAudioUrl(globalAyahNumber) {
+        // Menggunakan CDN Al-Qur'an Mishary Rashid Alafasy (128kbps)
+        return `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyahNumber}.mp3`;
+    }
+
+    function loadQuestion() {
+        answered = false;
+        stopAudio();
+
+        const q = questions[currentIndex];
+        
+        // Update progress & counter
+        const progressPercent = (currentIndex / TOTAL_QUESTIONS) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        document.getElementById('question-counter').innerText = `Soal ${currentIndex + 1} dari ${TOTAL_QUESTIONS}`;
+
+        // Reset Clue Text
+        const clueEl = document.getElementById('arabic-clue-text');
+        clueEl.innerText = q.text;
+        clueEl.classList.remove('visible');
+        document.getElementById('toggle-clue-btn').innerText = '👁️ Tampilkan Teks Ayat Soal';
+
+        // Reset Feedback Box
+        const feedbackBox = document.getElementById('feedback-box');
+        feedbackBox.className = 'feedback-box';
+
+        // Siapkan Audio Soal
+        currentAudio.src = getAudioUrl(q.globalId);
+        document.getElementById('play-audio-btn').innerHTML = '▶';
+        document.getElementById('audio-status').innerText = 'Memuat audio... atau klik tombol Play';
+
+        // Otomatis putar audio saat soal dimuat
+        currentAudio.play().catch(() => {
+            document.getElementById('audio-status').innerText = 'Klik tombol Play untuk mendengarkan ayat';
+        });
+
+        // Generate Pilihan Jawaban (1 Benar + 3 Pengecoh)
+        generateOptions(q);
+    }
+
+    function generateOptions(currentQuestion) {
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        // Ambil 3 pengecoh acak yang berbeda dari soal saat ini
+        const distractors = shuffleArray(
+            JUZ_30_BANK.filter(item => item.globalId !== currentQuestion.globalId)
+        ).slice(0, 3);
+
+        const choices = shuffleArray([currentQuestion, ...distractors]);
+
+        choices.forEach(choice => {
+            const btn = document.createElement('button');
+            const isCorrect = choice.globalId === currentQuestion.globalId;
+
+            if (selectedMode === 'sambung') {
+                btn.className = 'option-btn arabic-option';
+                btn.innerText = choice.nextText;
+            } else {
+                btn.className = 'option-btn latin-option';
+                btn.innerHTML = `<span>Surah ${choice.surah}</span> <span style="color: var(--text-muted); font-size: 0.85rem;">Ayat ${choice.ayatNum}</span>`;
+            }
+
+            btn.onclick = () => handleAnswer(btn, isCorrect, currentQuestion);
+            container.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedBtn, isCorrect, questionData) {
+        if (answered) return;
+        answered = true;
+
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(btn => btn.disabled = true);
+
+        // Tampilkan teks ayat soal agar pemain bisa mengoreksi hafalan
+        document.getElementById('arabic-clue-text').classList.add('visible');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDetail = document.getElementById('feedback-detail');
+
+        if (isCorrect) {
+            selectedBtn.classList.add('correct');
+            score += 10;
+            correctCount++;
+            feedbackBox.className = 'feedback-box correct';
+            feedbackTitle.innerText = '🎉 MasyaAllah, Benar!';
+            feedbackDetail.innerText = `QS. ${questionData.surah} ayat ${questionData.ayatNum}`;
+            
+            // Jika mode sambung ayat, putar audio ayat sambungannya sebagai penguat hafalan
+            if (selectedMode === 'sambung') {
+                stopAudio();
+                currentAudio.src = getAudioUrl(questionData.nextGlobalId);
+                currentAudio.play().catch(() => {});
+            }
+        } else {
+            selectedBtn.classList.add('wrong');
+            lives--;
+            wrongCount++;
+            feedbackBox.className = 'feedback-box wrong';
+            feedbackTitle.innerText = '❌ Kurang Tepat';
+            feedbackDetail.innerText = `Jawaban benar: QS. ${questionData.surah}`;
+
+            // Highlight jawaban yang benar
+            allButtons.forEach(btn => {
+                if (selectedMode === 'sambung' && btn.innerText === questionData.nextText) {
+                    btn.classList.add('correct');
+                } else if (selectedMode === 'tebak_surah' && btn.innerText.includes(questionData.surah)) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+
+        updateHeaderStats();
+    }
+
+    function nextQuestion() {
+        stopAudio();
+        if (lives <= 0 || currentIndex + 1 >= TOTAL_QUESTIONS) {
+            showResults();
+        } else {
+            currentIndex++;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('progress-bar').style.width = '100%';
+        switchScreen('result-screen');
+
+        document.getElementById('final-score').innerText = score;
+        document.getElementById('stat-correct').innerText = correctCount;
+        document.getElementById('stat-wrong').innerText = wrongCount;
+
+        const trophy = document.getElementById('result-trophy');
+        const title = document.getElementById('result-title');
+        const subtitle = document.getElementById('result-subtitle');
+
+        if (lives <= 0) {
+            trophy.innerText = '💪';
+            title.innerText = 'Jangan Menyerah!';
+            subtitle.innerText = 'Terus muroja\'ah setiap hari agar hafalan semakin mutqin.';
+        } else if (score >= 80) {
+            trophy.innerText = '🏆';
+            title.innerText = 'Mumtaz! Hafalan Sangat Kuat';
+            subtitle.innerText = 'Semoga Allah menjaga hafalan Al-Qur\'an kamu.';
+        } else {
+            trophy.innerText = '🌟';
+            title.innerText = 'Bagus Sekali!';
+            subtitle.innerText = 'Sedikit lagi menuju hafalan Juz 30 yang sempurna.';
+        }
+    }
+
+    function toggleAudio() {
+        if (!currentAudio.src) return;
+        if (isPlaying) {
+            currentAudio.pause();
+        } else {
+            currentAudio.play();
+        }
+    }
+
+    function stopAudio() {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        isPlaying = false;
+    }
+
+    function toggleClueText() {
+        const clueEl = document.getElementById('arabic-clue-text');
+        const btn = document.getElementById('toggle-clue-btn');
+        clueEl.classList.toggle('visible');
+        
+        if (clueEl.classList.contains('visible')) {
+            btn.innerText = '🙈 Sembunyikan Teks Ayat';
+        } else {
+            btn.innerText = '👁️ Tampilkan Teks Ayat Soal';
+        }
+    }
+
+    function resetToMenu() {
+        stopAudio();
+        switchScreen('start-screen');
+    }
+</script>
+
+</body>
+</html>
